@@ -32,7 +32,7 @@ noellabunag-portfolio/
 └── assets/
     ├── icons/                  Favicon (browser tab icon)
     ├── images/
-    │   ├── thumbs/             Project thumbnails (illustrative SVG graphics)
+    │   ├── thumbs/             Project thumbnails (real charts and screenshots from each project)
     │   ├── projects/           <- put your real project screenshots here
     │   ├── hackathons/         <- put hackathon photos here
     │   └── og-image.png        Preview image shown when the link is shared
@@ -153,7 +153,7 @@ In `index.html`, each hackathon card has a commented-out `<figure class="hack-ca
 
 ### Thumbnails (homepage cards and case study covers)
 
-The homepage thumbnails and case study cover images are **illustrative graphics, not real project results**. (The charts, diagrams and tables *inside* the library, graduate employment, education and salary case studies are real, taken from your project files.) To swap one for a real screenshot:
+Every homepage thumbnail and case study cover is a real chart, diagram, screenshot or program output from your own project files. To swap one for a real screenshot:
 
 1. Save your image in `assets/images/thumbs/`, for example `customer-segmentation.png`. A 16:9 shape (such as 1600 × 900) fits best.
 2. In `index.html`, find the card and change the image path:

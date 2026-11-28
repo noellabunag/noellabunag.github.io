@@ -104,14 +104,14 @@
     <div class="container">
       <figure class="cs-cover hero-in" style="--i:4">
         <!-- Cover image. Illustrative .svg covers can be replaced with a real project image. -->
-        <div class="cs-cover__frame"><img src="../assets/images/thumbs/fraud-detection-mlops.svg" width="800" height="450" alt="Diagram of the pipeline: CSV batches are wrangled, loaded into AWS RDS, used to train six candidate models, tracked in MLflow and used to score new orders"></div>
-        <figcaption>How the system fits together, drawn from the project&rsquo;s design.</figcaption>
+        <div class="cs-cover__frame"><img src="../assets/images/thumbs/fraud-detection-mlops.jpg" width="800" height="450" alt="Two charts from the project: fraud rate by account age, highest for same-day accounts, and fraud rate by refund value, showing orders with refunds were never fraud"></div>
+        <figcaption>Charts from the project&rsquo;s exploration notebook.</figcaption>
       </figure>
 
       <div class="cs-layout">
         <nav class="cs-toc" aria-label="On this page">
           <p class="cs-toc__title">ON THIS PAGE</p>
-          <ol><li><a href="#overview">Overview</a></li><li><a href="#role">Team &amp; My Role</a></li><li><a href="#problem">The Problem</a></li><li><a href="#data">The Data and Its Problems</a></li><li><a href="#etl">Database &amp; ETL (my part)</a></li><li><a href="#eda">Exploration &amp; Leakage Checks</a></li><li><a href="#modelling">Modelling</a></li><li><a href="#mlops">Tracking, Registry &amp; Retraining</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#learnings">Key Learnings</a></li></ol>
+          <ol><li><a href="#overview">Overview</a></li><li><a href="#role">Team &amp; My Role</a></li><li><a href="#problem">The Problem</a></li><li><a href="#data">The Data and Its Problems</a></li><li><a href="#etl">Database &amp; ETL (my part)</a></li><li><a href="#eda">Exploration &amp; Leakage Checks</a></li><li><a href="#modelling">Modelling</a></li><li><a href="#mlops">Tracking, Registry &amp; Retraining</a></li><li><a href="#results">Results</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#learnings">Key Learnings</a></li></ol>
         </nav>
         <article class="cs-article">
           <section class="cs-section" id="overview" aria-labelledby="overview-h">
@@ -172,17 +172,20 @@
             <p>Every training run is logged to MLflow with its settings, metrics and the model itself. The best models are registered with <strong>champion</strong> and <strong>challenger</strong> labels.</p>
 <p>When a new batch is loaded, a retraining step refits every model on all the data so far, using the settings already chosen, picks a new threshold, and compares the results with the current champion. Nothing is promoted automatically: a person decides whether the new model replaces the old one. A separate scoring script uses the champion to flag new orders for investigation.</p>
           </section>
-          <section class="cs-section ph" id="results" aria-labelledby="results-h">
-            <h2 id="results-h">Results (draft only)</h2>
-            <div  role="note"><strong>[ADD VERIFIED RESULTS]</strong> Add the validation and test results for the chosen models (for example PR-AUC, recall and precision at the F2 threshold) from the validation report or MLflow. These files were not in the zip, so no model metrics are shown yet.</div>
+          <section class="cs-section" id="results" aria-labelledby="results-h">
+            <p class="cs-section__num">09</p>
+            <h2 id="results-h">Results</h2>
+            <p>These results come from the team&rsquo;s MLflow tracking server, for a retraining run that refitted every model on the latest data and chose each threshold on validation for maximum F2.</p>
+<h3>Validation results</h3><div class="cs-table-wrap" tabindex="0" role="region" aria-label="Validation results for every model, sorted by recall"><table class="cs-table"><caption class="sr-only">Validation results for every model, sorted by recall</caption><thead><tr><th scope="col">Model</th><th scope="col">Recall</th><th scope="col">Precision</th><th scope="col">F2</th></tr></thead><tbody><tr><td><strong>Random Forest</strong> (mine)</td><td><strong>86.2%</strong></td><td>38.0%</td><td>0.688</td></tr><tr><td>Extra Trees</td><td>86.0%</td><td>40.1%</td><td>0.699</td></tr><tr><td>XGBoost</td><td>85.2%</td><td>40.8%</td><td>0.699</td></tr><tr><td><strong>CatBoost</strong> (mine)</td><td>84.5%</td><td>41.6%</td><td><strong>0.700</strong></td></tr><tr><td>Naive Bayes</td><td>84.0%</td><td>32.3%</td><td>0.636</td></tr><tr><td>LightGBM</td><td>83.9%</td><td>41.6%</td><td>0.697</td></tr><tr><td>Logistic regression (baseline)</td><td>80.0%</td><td>35.8%</td><td>0.641</td></tr></tbody></table></div><p>My two models finished first on the two measures the team cared about: Random Forest had the highest recall, and CatBoost the highest F2. Every candidate beat the logistic regression baseline on recall.</p>
+<h3>Held-out test results</h3><p>The two models with the highest validation recall, and the current champion, were then checked once on the locked test period, which none of them had seen:</p><div class="cs-table-wrap" tabindex="0" role="region" aria-label="Test results for the top two models and the current champion"><table class="cs-table"><caption class="sr-only">Test results for the top two models and the current champion</caption><thead><tr><th scope="col">Model</th><th scope="col">Recall</th><th scope="col">Precision</th><th scope="col">F2</th></tr></thead><tbody><tr><td><strong>Random Forest</strong> (mine)</td><td>86.7%</td><td>30.4%</td><td><strong>0.633</strong></td></tr><tr><td>Current champion</td><td><strong>86.7%</strong></td><td>30.3%</td><td>0.632</td></tr><tr><td>Extra Trees</td><td>83.4%</td><td>31.1%</td><td>0.624</td></tr></tbody></table></div><div class="stat-row"><div class="stat"><strong>86.7%</strong><span>of fraud caught on the test period by my Random Forest</span></div><div class="stat"><strong>0.633</strong><span>test F2, the highest of the three models checked</span></div></div><p>Recall held up on unseen data, at about 87%. Precision fell from about 38% to 30%, which fits the rising fraud rate in the later period: roughly one in three flagged orders was actually fraud. Because the threshold was chosen to favour recall, that is the trade-off the team agreed to: more orders sent for review, so that less fraud gets through.</p>
           </section>
           <section class="cs-section" id="limitations" aria-labelledby="limitations-h">
-            <p class="cs-section__num">09</p>
+            <p class="cs-section__num">10</p>
             <h2 id="limitations-h">Limitations</h2>
             <ul class="bullet-list"><li>There is no record of when each fraud label was confirmed, so the evaluation is retrospective.</li><li>Some customer columns are a single snapshot with no date, so it cannot be shown they were known when each order was placed. The team kept them and disclosed the risk.</li><li>39.7% of validation orders came from customers already seen in training, so results were also reported separately for new customers.</li></ul>
           </section>
           <section class="cs-section" id="learnings" aria-labelledby="learnings-h">
-            <p class="cs-section__num">10</p>
+            <p class="cs-section__num">11</p>
             <h2 id="learnings-h">Key Learnings</h2>
             <ul class="bullet-list"><li><strong>Pipelines must be safe to rerun.</strong> Upserts and staging tables turned a fragile one-off load into a repeatable step.</li><li><strong>Check what the model would really know.</strong> The refund column would have produced a great score and a useless model.</li><li><strong>Recall is a business decision.</strong> Choosing the threshold on F2 reflected what mattered for catching fraud.</li></ul><div class="ph" role="note"><strong>[REVIEW KEY LEARNINGS]</strong> These are drafted for you. Rewrite them in your own words so they reflect what you really took away.</div>
           </section>

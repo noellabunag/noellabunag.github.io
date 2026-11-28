@@ -1067,3 +1067,11 @@ html.is-draft .draft-banner {
   .photo-row--mosaic figure { grid-column: span 2; }
   .photo-row--mosaic figure:nth-child(-n+2) { grid-column: span 3; }
 }
+
+/* 25. Wide cards (featured + last): show the whole real chart, on a matching light background */
+@media (min-width: 900px) {
+  .project-card--featured .project-card__thumb,
+  .projects__grid > .project-card:last-child:nth-child(even) .project-card__thumb { background: #F8FAFC; padding: 0; display: flex; align-items: center; }
+  .project-card--featured .project-card__thumb img,
+  .projects__grid > .project-card:last-child:nth-child(even) .project-card__thumb img { width: 100%; height: auto; object-fit: contain; object-position: center; border: 0; border-radius: 0; }
+}
