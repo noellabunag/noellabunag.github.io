@@ -1060,3 +1060,10 @@ html.is-draft .draft-banner {
 .cs-section p code { font-family: var(--font-mono); font-size: 0.86em; padding: 0.1rem 0.35rem; background: var(--teal-tint); border-radius: 4px; color: #134E4A; }
 .cs-section .ll p code { background: var(--navy-card); color: var(--off-white); padding: 0.2rem 0.55rem; font-size: 0.86rem; }
 .cs-section .ll p code.hl { color: var(--teal); }
+
+/* 24. Leadership photo mosaic: two large, three small */
+@media (min-width: 800px) {
+  .photo-row--mosaic { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .photo-row--mosaic figure { grid-column: span 2; }
+  .photo-row--mosaic figure:nth-child(-n+2) { grid-column: span 3; }
+}
