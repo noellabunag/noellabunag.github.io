@@ -24,7 +24,10 @@ noellabunag-portfolio/
 │   ├── salary-analysis.html
 │   ├── deep-learning.html
 │   ├── education-dashboard.html
-│   └── haikyuu-fitness.html
+│   ├── haikyuu-fitness.html
+│   ├── fraud-detection-mlops.html
+│   ├── generative-models.html
+│   └── dna-mutation-simulator.html
 └── assets/
     ├── icons/                  Favicon (browser tab icon)
     ├── images/
@@ -136,7 +139,7 @@ Remove the `<!--` and `-->` and replace the placeholder with the real repository
 
 1. In `index.html`, copy one whole `<article class="project-card" ...> ... </article>` block and paste it after the last one.
 2. Change the text, the image, and the link.
-3. Set `data-category` to one or more of: `data-analytics`, `data-engineering`, `machine-learning`, `business-intelligence`, `full-stack` (separate several with a space).
+3. Set `data-category` to one or more of: `data-analytics`, `data-engineering`, `machine-learning`, `business-intelligence`, `software` (separate several with a space).
 4. Copy an existing file in `projects/`, rename it, and edit the content. Update the "Next case study" link at the bottom of the previous page so the chain still loops.
 
 ### Changing your profile photo
@@ -252,7 +255,7 @@ Go through this list after every significant update:
 
 - [ ] Homepage loads at `https://noellabunag.github.io`
 - [ ] Every navigation link scrolls to the right section
-- [ ] All eight "View Case Study" links open, and "Back to Projects" returns you
+- [ ] All eleven "View Case Study" links open, and "Back to Projects" returns you
 - [ ] Each filter button shows the right projects
 - [ ] GitHub, LinkedIn and email links go to the correct places
 - [ ] Resume button opens your PDF (after you've added it)

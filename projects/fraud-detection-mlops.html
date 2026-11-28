@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-SG" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraud Detection MLOps System: From Raw Orders to Registered Models | Noella Bunag</title>
+  <meta name="description" content="Case study: an end-to-end fraud detection system with ETL into AWS RDS MySQL, Prefect, Optuna-tuned models and MLflow tracking, built as a team of three.">
+  <meta name="author" content="Noella Bunag">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="canonical" href="https://noellabunag.github.io/projects/fraud-detection-mlops.html">
+
+  <!-- Open Graph / social sharing preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Noella Bunag — Portfolio">
+  <meta property="og:title" content="Fraud Detection MLOps System: From Raw Orders to Registered Models | Noella Bunag">
+  <meta property="og:description" content="Case study: an end-to-end fraud detection system with ETL into AWS RDS MySQL, Prefect, Optuna-tuned models and MLflow tracking, built as a team of three.">
+  <meta property="og:url" content="https://noellabunag.github.io/projects/fraud-detection-mlops.html">
+  <meta property="og:image" content="https://noellabunag.github.io/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+
+  <!-- Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (small labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- Marks that JavaScript is available, so scroll-reveal can safely hide content first -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="nav on-dark">
+    <div class="container nav__inner">
+      <a class="logo" href="../index.html" aria-label="Noella Bunag — home">NOELLA<span>.</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+        <li><a class="nav__link" href="../index.html" data-nav-link="home">Home</a></li>
+        <li><a class="nav__link" href="../index.html#about" data-nav-link="about">About</a></li>
+        <li><a class="nav__link" href="../index.html#skills" data-nav-link="skills">Skills</a></li>
+        <li><a class="nav__link" href="../index.html#projects" data-nav-link="projects">Projects</a></li>
+        <li><a class="nav__link" href="../index.html#experience" data-nav-link="experience">Experience</a></li>
+        <li><a class="nav__link" href="../index.html#contact" data-nav-link="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav__right">
+        <a class="btn btn--sm nav__resume" data-resume="view" href="mailto:noellabunag.25@ichat.sp.edu.sg?subject=Resume%20request%20%E2%80%94%20Noella%20Bunag"><span data-resume-label>Request Resume</span><svg class="icon icon--move-xy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="nav__toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu (opened by the hamburger button) -->
+  <div class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" role="dialog">
+    <ul class="mobile-menu__links">
+      <li><a href="../index.html" data-nav-link="home">Home<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      <li><a href="../index.html#about" data-nav-link="about">About<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      <li><a href="../index.html#skills" data-nav-link="skills">Skills<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      <li><a href="../index.html#projects" data-nav-link="projects">Projects<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      <li><a href="../index.html#experience" data-nav-link="experience">Experience<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      <li><a href="../index.html#contact" data-nav-link="contact">Contact<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+    </ul>
+    <div class="mobile-menu__footer">
+      <a class="btn btn--outline" data-resume="view" href="mailto:noellabunag.25@ichat.sp.edu.sg?subject=Resume%20request%20%E2%80%94%20Noella%20Bunag"><span data-resume-label>Request Resume</span><svg class="icon icon--move-xy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <div class="social-links">
+        <a class="social-link" href="https://github.com/noellabunag" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+        <a class="social-link" href="https://www.linkedin.com/in/noellabunag" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a class="social-link" href="mailto:noellabunag.25@ichat.sp.edu.sg" aria-label="Email Noella"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============================================================
+         CASE STUDY: fraud-detection-mlops
+         Purple "placeholder" notes (class="ph") are hidden on the live site.
+         Open this page with ?draft at the end of the URL to see them.
+         Search this file for "[ADD" and "[CONFIRM" to find every one.
+         ============================================================ -->
+    <header class="cs-hero on-dark">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <a class="back-link hero-in hero-in--fade" style="--i:0" href="../index.html#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to Projects</a>
+        <p class="eyebrow hero-in hero-in--fade" style="--i:0">DATA SCIENCE · MLOPS · DATA ENGINEERING</p>
+        <h1 class="hero-in" style="--i:1">Fraud Detection MLOps System: From Raw Orders to Registered Models</h1>
+        <p class="cs-hero__overview hero-in hero-in--fade" style="--i:2">An automated fraud detection system for SP-buy, the e-commerce platform in our coursework brief. New customer, order and fraud-label data is cleaned, loaded into a cloud MySQL database, and used to train and retrain fraud models, with every experiment tracked in MLflow.</p>
+        <div class="hero-in hero-in--fade" style="--i:3">
+          <h2 class="sr-only">Technologies used</h2>
+          <ul class="tag-list"><li class="tag">Python</li><li class="tag">AWS RDS (MySQL)</li><li class="tag">Prefect</li><li class="tag">MLflow</li><li class="tag">Optuna</li><li class="tag">CatBoost</li><li class="tag">Random Forest</li><li class="tag">scikit-learn</li></ul>
+          <dl class="cs-meta"><div><dt>PROJECT TYPE</dt><dd>Academic group project (team of 3)</dd></div><div><dt>INSTITUTION</dt><dd>Singapore Polytechnic</dd></div><div><dt>MY ROLE</dt><dd>Database, ETL &amp; MLflow infrastructure; CatBoost &amp; Random Forest models</dd></div><div><dt>MODULE</dt><dd>Agile MLOps</dd></div></dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <figure class="cs-cover hero-in" style="--i:4">
+        <!-- Cover image. Illustrative .svg covers can be replaced with a real project image. -->
+        <div class="cs-cover__frame"><img src="../assets/images/thumbs/fraud-detection-mlops.svg" width="800" height="450" alt="Diagram of the pipeline: CSV batches are wrangled, loaded into AWS RDS, used to train six candidate models, tracked in MLflow and used to score new orders"></div>
+        <figcaption>How the system fits together, drawn from the project&rsquo;s design.</figcaption>
+      </figure>
+
+      <div class="cs-layout">
+        <nav class="cs-toc" aria-label="On this page">
+          <p class="cs-toc__title">ON THIS PAGE</p>
+          <ol><li><a href="#overview">Overview</a></li><li><a href="#role">Team &amp; My Role</a></li><li><a href="#problem">The Problem</a></li><li><a href="#data">The Data and Its Problems</a></li><li><a href="#etl">Database &amp; ETL (my part)</a></li><li><a href="#eda">Exploration &amp; Leakage Checks</a></li><li><a href="#modelling">Modelling</a></li><li><a href="#mlops">Tracking, Registry &amp; Retraining</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#learnings">Key Learnings</a></li></ol>
+        </nav>
+        <article class="cs-article">
+          <section class="cs-section" id="overview" aria-labelledby="overview-h">
+            <p class="cs-section__num">01</p>
+            <h2 id="overview-h">Overview</h2>
+            <p>Most coursework stops at a trained model. This project went further: the brief asked for a system that keeps working as new data arrives. New batches of customers, orders and fraud labels are cleaned, loaded into a database, and used to retrain the models, and every run is recorded so the team can compare versions and choose which model to use.</p><div class="stat-row"><div class="stat"><strong>949,874</strong><span>labelled orders in the base data</span></div><div class="stat"><strong>11.0%</strong><span>of orders were fraud</span></div><div class="stat"><strong>6</strong><span>candidate models, plus a baseline</span></div></div>
+          </section>
+          <section class="cs-section" id="role" aria-labelledby="role-h">
+            <p class="cs-section__num">02</p>
+            <h2 id="role-h">Team &amp; My Role</h2>
+            <p>We were a team of three, and each of us owned part of the system:</p><div class="cs-table-wrap" tabindex="0" role="region" aria-label="Team responsibilities"><table class="cs-table"><caption class="sr-only">Team responsibilities</caption><thead><tr><th scope="col">Team member</th><th scope="col">Responsibility</th></tr></thead><tbody><tr><td><strong>Me</strong></td><td>Database, ETL and MLflow infrastructure; the CatBoost and Random Forest candidate models</td></tr><tr><td>Teammate 1</td><td>Data cleaning, feature engineering, Extra Trees and Naive Bayes models</td></tr><tr><td>Teammate 2</td><td>Model evaluation, retraining and integration; XGBoost and LightGBM models</td></tr></tbody></table></div>
+          </section>
+          <section class="cs-section" id="problem" aria-labelledby="problem-h">
+            <p class="cs-section__num">03</p>
+            <h2 id="problem-h">The Problem</h2>
+            <p>About one order in nine was fraud. With an imbalance like that, a model can look accurate while missing most fraud, so the team agreed that <strong>recall comes first</strong>: it is better to send a few extra orders for review than to let fraud through.</p>
+<p>The system also had to cope with change. New batches arrive over time, fraud patterns shift, and a model that worked last month may not be the best one now.</p><figure class="cs-figure "><div class="cs-figure__frame"><img src="../assets/images/projects/fraud-orders-over-time.png" alt="Two line charts: orders per day, and the weekly fraud rate rising from about 10 percent to about 13 percent in the later weeks, with the validation and test periods marked" loading="lazy"></div><figcaption>Orders per day and the weekly fraud rate. The rate rose in the later periods, which is why the data was split by time.</figcaption></figure>
+          </section>
+          <section class="cs-section" id="data" aria-labelledby="data-h">
+            <p class="cs-section__num">04</p>
+            <h2 id="data-h">The Data and Its Problems</h2>
+            <p>The data came as three files: 901,312 customers, 949,889 orders and 950,318 fraud labels. Before anything was loaded, every column was read as text and checked. The main issues:</p><div class="cs-table-wrap" tabindex="0" role="region" aria-label="Data quality issues and how they were handled"><table class="cs-table"><caption class="sr-only">Data quality issues and how they were handled</caption><thead><tr><th scope="col">Issue</th><th scope="col">How it was handled</th></tr></thead><tbody><tr><td>Country codes in mixed case and with padding</td><td>Trimmed and converted to uppercase</td></tr><tr><td>The same payment or collection type written in different ways</td><td>Trimmed, spaces collapsed, lowercased; genuinely different names kept separate</td></tr><tr><td>21,501 orders with no payment method</td><td>Given their own &ldquo;missing&rdquo; category instead of being dropped</td></tr><tr><td>Order dates in several formats, stored as text</td><td>All parsed into one date type</td></tr><tr><td>&ldquo;yes&rdquo; mixed with True/False in one column</td><td>Mapped to True/False</td></tr><tr><td>Order IDs repeated across countries</td><td>Orders identified by country and order ID together</td></tr><tr><td>444 labels with no order, and 15 orders with no label</td><td>Excluded and reported, never guessed</td></tr></tbody></table></div><p>After cleaning, 949,874 labelled orders remained, 104,422 of them fraud. Missing or invalid fraud labels were never turned into &ldquo;not fraud&rdquo;.</p>
+          </section>
+          <section class="cs-section" id="etl" aria-labelledby="etl-h">
+            <p class="cs-section__num">05</p>
+            <h2 id="etl-h">Database &amp; ETL (my part)</h2>
+            <p>I built the part of the system that gets clean data into the cloud database and keeps it consistent as new batches arrive. The pipeline runs as <strong>Prefect</strong> tasks (extract, transform, load) into an <strong>AWS RDS MySQL</strong> database.</p><ol class="pipeline"><li class="pipeline__step"><small>01 · EXTRACT</small><strong>Read the batch</strong><span>Customers, orders and labels files for one batch.</span></li><li class="pipeline__step"><small>02 · TRANSFORM</small><strong>Clean and validate</strong><span>The same cleaning rules used for modelling.</span></li><li class="pipeline__step"><small>03 · STAGE</small><strong>Staging tables</strong><span>Each batch lands in its own staging tables first.</span></li><li class="pipeline__step"><small>04 · UPSERT</small><strong>Merge into RDS</strong><span>New rows added, existing rows updated.</span></li></ol><h3>Safe to run twice</h3><p>Loading uses upserts: rows that already exist are updated and new rows are inserted. Running the same batch again therefore never creates duplicates, which matters when a pipeline step fails partway and has to be retried.</p><figure class="cs-figure"><pre class="cs-code" tabindex="0"><code>UPSERT_CUSTOMERS = &quot;&quot;&quot;
+    INSERT INTO customers
+    SELECT * FROM staging_customers
+    ON DUPLICATE KEY UPDATE
+        country_code = VALUES(country_code),
+        mobile_verified = VALUES(mobile_verified),
+        ...
+        batch_id = VALUES(batch_id)
+&quot;&quot;&quot;</code></pre><figcaption>Part of the load step: the upsert that merges a staged batch into the customers table.</figcaption></figure><h3>Data checks before loading</h3><ul class="bullet-list"><li>If a new batch contained a customer ID already stored under a <em>different</em> country, an upsert would silently overwrite the existing customer. These clashes are found first, reported, and skipped so the stored record is kept.</li><li>Fraud labels that do not match an existing order and customer go into a separate rejected-labels table with the reason, instead of disappearing.</li><li>Every row records the batch that loaded it, so any figure can be traced back to its source.</li></ul><p>I also set up the MLflow tracking server and the model registry the team used.</p>
+          </section>
+          <section class="cs-section" id="eda" aria-labelledby="eda-h">
+            <p class="cs-section__num">06</p>
+            <h2 id="eda-h">Exploration &amp; Leakage Checks</h2>
+            <p>The exploration focused on what separates fraud from legitimate orders, and on which columns a model would really have at the moment an order is placed. Two findings shaped the models:</p>
+<h3>New accounts are much riskier</h3><p>Orders placed on the same day an account was created had a fraud rate of 58%, against about 7% for accounts older than two years.</p><figure class="cs-figure " style="max-width:600px"><div class="cs-figure__frame"><img src="../assets/images/projects/fraud-account-age.png" alt="Bar chart of fraud rate by account age: 58 percent for same-day accounts, falling to 7 percent for accounts older than two years" loading="lazy"></div><figcaption>Fraud rate by account age at the time of the order (training data only).</figcaption></figure><h3>One column was too good to be true</h3><p>Orders with any refund were <em>never</em> fraud in the base data. A model given the refund value would look excellent, but refunds are only known after an order is processed, so it could not be used to catch fraud in practice. The column was excluded from modelling.</p><figure class="cs-figure " style="max-width:460px"><div class="cs-figure__frame"><img src="../assets/images/projects/fraud-refund-leakage.png" alt="Bar chart showing a 26.4 percent fraud rate for orders with no refund and 0 percent for orders with a refund" loading="lazy"></div><figcaption>Fraud rate by refund value: a clear sign of leakage.</figcaption></figure><p>Skewed numbers such as order value were log-transformed, and anything learned from the data, such as medians for filling gaps, was learned from the training data only.</p>
+          </section>
+          <section class="cs-section" id="modelling" aria-labelledby="modelling-h">
+            <p class="cs-section__num">07</p>
+            <h2 id="modelling-h">Modelling</h2>
+            <p>The team compared six candidate models against an untuned logistic regression baseline. I owned two of them: <strong>CatBoost</strong> and <strong>Random Forest</strong>.</p><ul class="bullet-list"><li><strong>Time-based split:</strong> 70% training, 15% validation, 15% test, ordered by date so the models are always tested on later orders than they learned from.</li><li><strong>Locked test set:</strong> the code refuses to read the test data until the models and thresholds have been chosen and approved.</li><li><strong>Tuning:</strong> Optuna with 30 trials per model, scored on precision-recall AUC, which suits imbalanced data better than accuracy.</li><li><strong>Imbalance:</strong> a tunable class weight for fraud, fitted on training data only.</li><li><strong>Threshold:</strong> chosen on validation to maximise F2, which weights recall about twice as much as precision. The default 0.5 cut-off is never used.</li></ul><figure class="cs-figure"><pre class="cs-code" tabindex="0"><code>def random_forest_space(trial):
+    return {&quot;fraud_weight&quot;: trial.suggest_float(&quot;fraud_weight&quot;, 1.0, 10.0, log=True),
+            &quot;n_estimators&quot;: trial.suggest_int(&quot;n_estimators&quot;, 100, 300, step=50),
+            &quot;max_depth&quot;: trial.suggest_int(&quot;max_depth&quot;, 8, 30),
+            &quot;min_samples_leaf&quot;: trial.suggest_int(&quot;min_samples_leaf&quot;, 1, 100, log=True),
+            &quot;max_features&quot;: trial.suggest_categorical(&quot;max_features&quot;, [&quot;sqrt&quot;, 0.3, 0.5]),
+            &quot;max_samples&quot;: trial.suggest_float(&quot;max_samples&quot;, 0.3, 1.0),
+            &quot;bootstrap&quot;: True}</code></pre><figcaption>The Optuna search space I defined for the Random Forest model.</figcaption></figure>
+          </section>
+          <section class="cs-section" id="mlops" aria-labelledby="mlops-h">
+            <p class="cs-section__num">08</p>
+            <h2 id="mlops-h">Tracking, Registry &amp; Retraining</h2>
+            <p>Every training run is logged to MLflow with its settings, metrics and the model itself. The best models are registered with <strong>champion</strong> and <strong>challenger</strong> labels.</p>
+<p>When a new batch is loaded, a retraining step refits every model on all the data so far, using the settings already chosen, picks a new threshold, and compares the results with the current champion. Nothing is promoted automatically: a person decides whether the new model replaces the old one. A separate scoring script uses the champion to flag new orders for investigation.</p>
+          </section>
+          <section class="cs-section ph" id="results" aria-labelledby="results-h">
+            <h2 id="results-h">Results (draft only)</h2>
+            <div  role="note"><strong>[ADD VERIFIED RESULTS]</strong> Add the validation and test results for the chosen models (for example PR-AUC, recall and precision at the F2 threshold) from the validation report or MLflow. These files were not in the zip, so no model metrics are shown yet.</div>
+          </section>
+          <section class="cs-section" id="limitations" aria-labelledby="limitations-h">
+            <p class="cs-section__num">09</p>
+            <h2 id="limitations-h">Limitations</h2>
+            <ul class="bullet-list"><li>There is no record of when each fraud label was confirmed, so the evaluation is retrospective.</li><li>Some customer columns are a single snapshot with no date, so it cannot be shown they were known when each order was placed. The team kept them and disclosed the risk.</li><li>39.7% of validation orders came from customers already seen in training, so results were also reported separately for new customers.</li></ul>
+          </section>
+          <section class="cs-section" id="learnings" aria-labelledby="learnings-h">
+            <p class="cs-section__num">10</p>
+            <h2 id="learnings-h">Key Learnings</h2>
+            <ul class="bullet-list"><li><strong>Pipelines must be safe to rerun.</strong> Upserts and staging tables turned a fragile one-off load into a repeatable step.</li><li><strong>Check what the model would really know.</strong> The refund column would have produced a great score and a useless model.</li><li><strong>Recall is a business decision.</strong> Choosing the threshold on F2 reflected what mattered for catching fraud.</li></ul><div class="ph" role="note"><strong>[REVIEW KEY LEARNINGS]</strong> These are drafted for you. Rewrite them in your own words so they reflect what you really took away.</div>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <aside class="cs-next" aria-label="More projects">
+      <div class="container cs-next__inner">
+        <div>
+          <p class="cs-next__label">NEXT CASE STUDY</p>
+          <a class="cs-next__title" href="deep-learning.html">Deep Learning: Image Classification, Sentiment Analysis &amp; Reinforcement Learning<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <a class="btn btn--outline" href="../index.html#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to Portfolio</a>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <a class="logo" href="../index.html" aria-label="Noella Bunag — home">NOELLA<span>.</span></a>
+          <p class="footer__tagline">Learning, building, and growing through data.</p>
+        </div>
+        <ul class="footer__links">
+          <li><a href="https://www.linkedin.com/in/noellabunag" target="_blank" rel="noopener">LinkedIn<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/noellabunag" target="_blank" rel="noopener">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
+          <li><a href="mailto:noellabunag.25@ichat.sp.edu.sg">Email</a></li>
+          <li><a href="#top" data-to-top>Back to top<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; <span data-year>2026</span> Noella Bunag. All rights reserved.</p>
+        <p>Singapore</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+  <div class="draft-banner" role="status">Draft mode — purple boxes are notes only you can see</div>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

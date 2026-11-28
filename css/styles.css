@@ -1036,3 +1036,27 @@ html.is-draft .draft-banner {
   .projects__grid > .project-card:last-child:nth-child(even) .project-card__body { justify-content: center; padding: clamp(1.75rem, 3vw, 2.75rem); }
 }
 @media (min-width: 900px) { .projects__grid > .project-card:last-child:nth-child(even) .project-card__thumb img { object-position: left top; } }
+
+/* 23. Secondary school block and linked-list diagram */
+.school { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: clamp(1.5rem, 3.5vw, 2.5rem); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.school__head { max-width: 64ch; margin-bottom: 1.75rem; }
+.school__head h3 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+.school__head .text-muted { font-weight: 500; margin-bottom: 0.8rem; }
+.school__head p:last-child { color: #334155; }
+.school__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.school__col h4 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.02rem; letter-spacing: -0.01em; margin: 0 0 0.75rem; }
+.school__col h4:not(:first-child) { margin-top: 1.25rem; }
+.school__col h4 .icon { color: var(--teal-ink); width: 1.15rem; height: 1.15rem; }
+.school__col .bullet-list { margin-bottom: 0; }
+.school__col .bullet-list li { font-size: 0.94rem; }
+.photo-row--school { margin-top: 1.75rem; }
+@media (max-width: 899px) { .school__grid { grid-template-columns: 1fr; } }
+
+.ll { margin: 1.25rem 0; padding: 1rem 1.25rem; background: var(--navy); border-radius: var(--radius); color: #CBD5E1; overflow-x: auto; }
+.ll p { margin: 0.35rem 0; white-space: nowrap; font-family: var(--font-mono); font-size: 0.86rem; color: #CBD5E1 !important; }
+.ll code { display: inline-block; padding: 0.2rem 0.55rem; border: 1px solid var(--navy-line); border-radius: 6px; background: var(--navy-card); color: var(--off-white); }
+.ll code.hl { border-color: var(--teal); color: var(--teal); }
+.ll__tag { display: inline-block; width: 4.5rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate-on-dark); }
+.cs-section p code { font-family: var(--font-mono); font-size: 0.86em; padding: 0.1rem 0.35rem; background: var(--teal-tint); border-radius: 4px; color: #134E4A; }
+.cs-section .ll p code { background: var(--navy-card); color: var(--off-white); padding: 0.2rem 0.55rem; font-size: 0.86rem; }
+.cs-section .ll p code.hl { color: var(--teal); }

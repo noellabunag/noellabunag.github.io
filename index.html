@@ -257,7 +257,7 @@
         <header class="section-head">
           <p class="eyebrow" data-reveal>03 / PROJECTS</p>
           <h2 id="projects-title" data-reveal>Selected Work</h2>
-          <p data-reveal>Projects in machine learning, deep learning and forecasting, supported by work in data analytics, engineering, visualisation and web development.</p>
+          <p data-reveal>Projects in machine learning, deep learning, generative AI and MLOps, supported by work in data analytics, engineering, visualisation and software development.</p>
         </header>
 
         <div class="filters" role="group" aria-label="Filter projects by category" data-reveal>
@@ -266,16 +266,34 @@
           <button class="filter-btn" type="button" data-filter="data-analytics" aria-pressed="false">Data Analytics</button>
           <button class="filter-btn" type="button" data-filter="business-intelligence" aria-pressed="false">Business Intelligence</button>
           <button class="filter-btn" type="button" data-filter="data-engineering" aria-pressed="false">Data Engineering</button>
-          <button class="filter-btn" type="button" data-filter="full-stack" aria-pressed="false">Full-Stack</button>
+          <button class="filter-btn" type="button" data-filter="software" aria-pressed="false">Software &amp; Algorithms</button>
         </div>
         <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
 
         <div class="projects__grid" id="projects-grid">
-          <!-- PROJECT 1: deep-learning
+          <!-- PROJECT 1: fraud-detection-mlops
                To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
-          <article class="project-card project-card--featured" data-category="machine-learning" data-reveal>
+          <article class="project-card project-card--featured" data-category="machine-learning data-engineering" data-reveal>
             <div class="project-card__thumb">
-              <img src="assets/images/thumbs/deep-learning.jpg" width="800" height="450" alt="Grid of handwritten letters that the final model misclassified, each labelled with its true and predicted letter">
+              <img src="assets/images/thumbs/fraud-detection-mlops.svg" width="800" height="450" alt="Diagram of the pipeline from CSV batches through cleaning, AWS RDS, model training and MLflow to scoring new orders">
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__cat">DATA SCIENCE · MLOPS · DATA ENGINEERING</p>
+              <h3>Fraud Detection MLOps System: From Raw Orders to Registered Models</h3>
+              <p class="project-card__desc">An end-to-end fraud detection system: I built the ETL into AWS RDS MySQL with Prefect, set up MLflow tracking, and tuned the CatBoost and Random Forest candidates with Optuna. Team of three.</p>
+              <p class="project-card__result"><strong>949,874</strong><span>labelled orders cleaned and loaded with rerun-safe upserts, then used to train and track fraud models</span></p>
+              <ul class="tag-list"><li class="tag">Python</li><li class="tag">AWS RDS</li><li class="tag">Prefect</li><li class="tag">MLflow</li><li class="tag">Optuna</li><li class="tag">CatBoost</li></ul>
+              <div class="project-card__footer">
+                <a class="card-link" href="projects/fraud-detection-mlops.html" aria-label="View case study: Fraud Detection MLOps System: From Raw Orders to Registered Models">View Case Study<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <!-- <a class="card-link card-link--secondary" href="[ADD VERIFIED GITHUB REPOSITORY LINK]" target="_blank" rel="noopener">GitHub ↗</a> -->
+              </div>
+            </div>
+          </article>
+          <!-- PROJECT 2: deep-learning
+               To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
+          <article class="project-card" data-category="machine-learning" data-reveal>
+            <div class="project-card__thumb">
+              <img src="assets/images/thumbs/deep-learning.jpg" width="800" height="450" alt="Grid of handwritten letters that the final model misclassified, each labelled with its true and predicted letter" loading="lazy">
             </div>
             <div class="project-card__body">
               <p class="project-card__cat">DATA SCIENCE · DEEP LEARNING</p>
@@ -289,7 +307,25 @@
               </div>
             </div>
           </article>
-          <!-- PROJECT 2: customer-segmentation
+          <!-- PROJECT 3: generative-models
+               To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
+          <article class="project-card" data-category="machine-learning" data-reveal>
+            <div class="project-card__thumb">
+              <img src="assets/images/thumbs/generative-models.jpg" width="800" height="450" alt="Grid of generated images, ten per class, from the final conditional DCGAN" loading="lazy">
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__cat">DATA SCIENCE · GENERATIVE AI</p>
+              <h3>Generative Image Modelling: GANs and VAEs on CIFAR-10</h3>
+              <p class="project-card__desc">Compared four generative model families, tested DCGAN improvements one at a time, and built a conditional DCGAN that generates images of a requested class. Pair project.</p>
+              <p class="project-card__result"><strong>1,000</strong><span>class-controlled images generated, checked with an independent classifier</span></p>
+              <ul class="tag-list"><li class="tag">TensorFlow</li><li class="tag">Keras</li><li class="tag">GAN</li><li class="tag">DCGAN</li><li class="tag">VAE</li></ul>
+              <div class="project-card__footer">
+                <a class="card-link" href="projects/generative-models.html" aria-label="View case study: Generative Image Modelling: GANs and VAEs on CIFAR-10">View Case Study<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <!-- <a class="card-link card-link--secondary" href="[ADD VERIFIED GITHUB REPOSITORY LINK]" target="_blank" rel="noopener">GitHub ↗</a> -->
+              </div>
+            </div>
+          </article>
+          <!-- PROJECT 4: customer-segmentation
                To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
           <article class="project-card" data-category="machine-learning data-analytics" data-reveal>
             <div class="project-card__thumb">
@@ -307,7 +343,7 @@
               </div>
             </div>
           </article>
-          <!-- PROJECT 3: graduate-employment-analysis
+          <!-- PROJECT 5: graduate-employment-analysis
                To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
           <article class="project-card" data-category="data-analytics" data-reveal>
             <div class="project-card__thumb">
@@ -325,7 +361,7 @@
               </div>
             </div>
           </article>
-          <!-- PROJECT 4: salary-analysis
+          <!-- PROJECT 6: salary-analysis
                To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
           <article class="project-card" data-category="data-analytics" data-reveal>
             <div class="project-card__thumb">
@@ -343,7 +379,7 @@
               </div>
             </div>
           </article>
-          <!-- PROJECT 5: library-data-warehouse
+          <!-- PROJECT 7: library-data-warehouse
                To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
           <article class="project-card" data-category="data-engineering" data-reveal>
             <div class="project-card__thumb">
@@ -361,7 +397,7 @@
               </div>
             </div>
           </article>
-          <!-- PROJECT 6: catch-and-go
+          <!-- PROJECT 8: catch-and-go
                To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
           <article class="project-card" data-category="business-intelligence data-analytics" data-reveal>
             <div class="project-card__thumb">
@@ -379,7 +415,7 @@
               </div>
             </div>
           </article>
-          <!-- PROJECT 7: education-dashboard
+          <!-- PROJECT 9: education-dashboard
                To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
           <article class="project-card" data-category="business-intelligence" data-reveal>
             <div class="project-card__thumb">
@@ -397,9 +433,9 @@
               </div>
             </div>
           </article>
-          <!-- PROJECT 8: haikyuu-fitness
+          <!-- PROJECT 10: haikyuu-fitness
                To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
-          <article class="project-card" data-category="full-stack" data-reveal>
+          <article class="project-card" data-category="software" data-reveal>
             <div class="project-card__thumb">
               <img src="assets/images/thumbs/haikyuu-fitness.jpg" width="800" height="450" alt="Dashboard of the Haikyuu Fitness app showing a player’s points, power, position and completed challenges" loading="lazy">
             </div>
@@ -411,6 +447,24 @@
               <ul class="tag-list"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">MySQL</li><li class="tag">JWT</li><li class="tag">JavaScript</li></ul>
               <div class="project-card__footer">
                 <a class="card-link" href="projects/haikyuu-fitness.html" aria-label="View case study: Haikyuu Fitness: A Gamified Wellness Challenge Platform">View Case Study<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <!-- <a class="card-link card-link--secondary" href="[ADD VERIFIED GITHUB REPOSITORY LINK]" target="_blank" rel="noopener">GitHub ↗</a> -->
+              </div>
+            </div>
+          </article>
+          <!-- PROJECT 11: dna-mutation-simulator
+               To add a GitHub link later, un-comment the "card-link--secondary" line below and paste the real repository URL. -->
+          <article class="project-card" data-category="software" data-reveal>
+            <div class="project-card__thumb">
+              <img src="assets/images/thumbs/dna-mutation-simulator.svg" width="800" height="450" alt="Diagram of a codon linked list before and after a transpose operation" loading="lazy">
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__cat">ALGORITHMS · DATA STRUCTURES</p>
+              <h3>DNA Mutation Simulator: Linked Lists, Stacks and Big-O</h3>
+              <p class="project-card__desc">A Python simulator that edits a DNA sequence stored as a linked list of codons, with a stack-based undo system and Big-O analysis of every operation. Individual project.</p>
+              <p class="project-card__result"><strong>6</strong><span>operations built on my own linked list and stack classes, each with its time complexity explained</span></p>
+              <ul class="tag-list"><li class="tag">Python</li><li class="tag">OOP</li><li class="tag">Linked List</li><li class="tag">Stack</li><li class="tag">Big-O</li></ul>
+              <div class="project-card__footer">
+                <a class="card-link" href="projects/dna-mutation-simulator.html" aria-label="View case study: DNA Mutation Simulator: Linked Lists, Stacks and Big-O">View Case Study<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                 <!-- <a class="card-link card-link--secondary" href="[ADD VERIFIED GITHUB REPOSITORY LINK]" target="_blank" rel="noopener">GitHub ↗</a> -->
               </div>
             </div>
@@ -547,7 +601,7 @@
           <div class="lead-side" data-reveal-group>
             <article class="role-row" data-reveal><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><h3>Deputy Class Representative</h3><p>Singapore Polytechnic</p></article>
             <article class="role-row" data-reveal><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Freshmen Orientation Camp Facilitator</h3><p>Singapore Polytechnic &middot; recognised as Best Group Leader</p></article>
-            <article class="role-row" data-reveal><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><h3>SP Ambassadors</h3><p>Took part in school outreach, publicity, and student engagement activities.</p></article>
+            <article class="role-row" data-reveal><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><h3>SP Ambassadors &middot; Publicity Subcommittee</h3><p>Designed publicity posters and social media posts, photographed SP Open House, and volunteered at All Saints Home.</p></article>
             <div class="cca-card" data-reveal>
               <p class="cca-card__num" aria-hidden="true">93</p>
               <p><strong>CCA Gold Award</strong><span>Awarded with 93 CCA points</span></p>
@@ -560,6 +614,50 @@
           <figure data-reveal><img src="assets/images/life/volleyball-team.jpg" width="1200" height="900" alt="Volleyball team posing together on court with a trophy and medals" loading="lazy"><figcaption>SP Volleyball, with the trophy.</figcaption></figure>
           <figure data-reveal><img src="assets/images/life/sp-group-outdoors.jpg" width="1200" height="675" alt="A group of students posing outdoors on campus with a decorated flag" loading="lazy"><figcaption>Student life at Singapore Polytechnic.</figcaption></figure>
           <figure data-reveal><img src="assets/images/life/sp-group-indoors.jpg" width="1200" height="900" alt="A large group of students in matching purple shirts posing together indoors" loading="lazy"><figcaption>Student life at Singapore Polytechnic.</figcaption></figure>
+        </div>
+
+        <!-- ===== EARLIER EXPERIENCE: SECONDARY SCHOOL ===== -->
+        <div class="school" data-reveal>
+          <div class="school__head">
+            <p class="card__label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>EARLIER EXPERIENCE &middot; 2021 &ndash; 2024</p>
+            <h3>Xinmin Secondary School</h3>
+            <p class="text-muted">GCE O-Level &middot; L1R4: 12</p>
+            <p>Four years of student leadership, competitive volleyball, literature and community service, where I first learned to plan events, lead a team and speak in front of a crowd.</p>
+          </div>
+          <div class="school__grid">
+            <div class="school__col">
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Student leadership</h4>
+              <ul class="bullet-list">
+                <li><strong>Student Council EXCO, Head of Events</strong> (2023&ndash;2024): planned and coordinated school-wide events, including orientation and Leadership Adventure Camps.</li>
+                <li><strong>Class Committee</strong> roles across multiple years (2021&ndash;2024).</li>
+              </ul>
+            </div>
+            <div class="school__col">
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Volleyball</h4>
+              <ul class="bullet-list">
+                <li><strong>1st place</strong>, NSG Volleyball Championship, North Zone (2022&ndash;2024)</li>
+                <li><strong>4th place</strong>, NSG C Division Volleyball Championship, Nationals (2022)</li>
+                <li><strong>8th place</strong>, NSG B Division Volleyball Championship, Nationals (2024)</li>
+              </ul>
+            </div>
+            <div class="school__col">
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Recognition</h4>
+              <ul class="bullet-list">
+                <li><strong>Winner</strong>, National Schools Literature Festival (2023)</li>
+              </ul>
+              <h4><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Community service</h4>
+              <ul class="bullet-list">
+                <li>Break the Wheel individual coaching (2023)</li>
+                <li>Active Ageing Centres (2023)</li>
+                <li>Xinmincares at Thye Hua Kwan Nursing Home (2021)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="photo-row photo-row--school">
+            <figure><img src="assets/images/school/xinmin-student-council.jpg" width="1200" height="727" alt="Members of the Student Council Executive Committee posing on stage in front of a screen reading Student Council Executive Committee" loading="lazy"><figcaption>The Student Council Executive Committee.</figcaption></figure>
+            <figure><img src="assets/images/school/xinmin-presenting.jpg" width="950" height="870" alt="Noella speaking into a microphone on stage, facing a hall of seated younger students" loading="lazy"><figcaption>Speaking to students at a school event.</figcaption></figure>
+            <figure><img src="assets/images/school/xinmin-volleyball.jpg" width="1166" height="720" alt="School volleyball team in red jerseys with medals and a trophy, posing with their teachers and a mascot" loading="lazy"><figcaption>The school volleyball team with a championship trophy.</figcaption></figure>
+          </div>
         </div>
       </div>
     </section>

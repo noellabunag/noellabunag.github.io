@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-SG" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNA Mutation Simulator: Linked Lists, Stacks and Big-O | Noella Bunag</title>
+  <meta name="description" content="Case study: a Python DNA mutation simulator built on a singly linked list, with a stack-based undo system and Big-O analysis of every operation.">
+  <meta name="author" content="Noella Bunag">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="canonical" href="https://noellabunag.github.io/projects/dna-mutation-simulator.html">
+
+  <!-- Open Graph / social sharing preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Noella Bunag — Portfolio">
+  <meta property="og:title" content="DNA Mutation Simulator: Linked Lists, Stacks and Big-O | Noella Bunag">
+  <meta property="og:description" content="Case study: a Python DNA mutation simulator built on a singly linked list, with a stack-based undo system and Big-O analysis of every operation.">
+  <meta property="og:url" content="https://noellabunag.github.io/projects/dna-mutation-simulator.html">
+  <meta property="og:image" content="https://noellabunag.github.io/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+
+  <!-- Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (small labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- Marks that JavaScript is available, so scroll-reveal can safely hide content first -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="nav on-dark">
+    <div class="container nav__inner">
+      <a class="logo" href="../index.html" aria-label="Noella Bunag — home">NOELLA<span>.</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+        <li><a class="nav__link" href="../index.html" data-nav-link="home">Home</a></li>
+        <li><a class="nav__link" href="../index.html#about" data-nav-link="about">About</a></li>
+        <li><a class="nav__link" href="../index.html#skills" data-nav-link="skills">Skills</a></li>
+        <li><a class="nav__link" href="../index.html#projects" data-nav-link="projects">Projects</a></li>
+        <li><a class="nav__link" href="../index.html#experience" data-nav-link="experience">Experience</a></li>
+        <li><a class="nav__link" href="../index.html#contact" data-nav-link="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav__right">
+        <a class="btn btn--sm nav__resume" data-resume="view" href="mailto:noellabunag.25@ichat.sp.edu.sg?subject=Resume%20request%20%E2%80%94%20Noella%20Bunag"><span data-resume-label>Request Resume</span><svg class="icon icon--move-xy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="nav__toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu (opened by the hamburger button) -->
+  <div class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" role="dialog">
+    <ul class="mobile-menu__links">
+      <li><a href="../index.html" data-nav-link="home">Home<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      <li><a href="../index.html#about" data-nav-link="about">About<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      <li><a href="../index.html#skills" data-nav-link="skills">Skills<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      <li><a href="../index.html#projects" data-nav-link="projects">Projects<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      <li><a href="../index.html#experience" data-nav-link="experience">Experience<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+      <li><a href="../index.html#contact" data-nav-link="contact">Contact<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+    </ul>
+    <div class="mobile-menu__footer">
+      <a class="btn btn--outline" data-resume="view" href="mailto:noellabunag.25@ichat.sp.edu.sg?subject=Resume%20request%20%E2%80%94%20Noella%20Bunag"><span data-resume-label>Request Resume</span><svg class="icon icon--move-xy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <div class="social-links">
+        <a class="social-link" href="https://github.com/noellabunag" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+        <a class="social-link" href="https://www.linkedin.com/in/noellabunag" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a class="social-link" href="mailto:noellabunag.25@ichat.sp.edu.sg" aria-label="Email Noella"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============================================================
+         CASE STUDY: dna-mutation-simulator
+         Purple "placeholder" notes (class="ph") are hidden on the live site.
+         Open this page with ?draft at the end of the URL to see them.
+         Search this file for "[ADD" and "[CONFIRM" to find every one.
+         ============================================================ -->
+    <header class="cs-hero on-dark">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <a class="back-link hero-in hero-in--fade" style="--i:0" href="../index.html#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to Projects</a>
+        <p class="eyebrow hero-in hero-in--fade" style="--i:0">ALGORITHMS · DATA STRUCTURES</p>
+        <h1 class="hero-in" style="--i:1">DNA Mutation Simulator: Linked Lists, Stacks and Big-O</h1>
+        <p class="cs-hero__overview hero-in hero-in--fade" style="--i:2">A Python program that stores a DNA sequence as a chain of codons and supports insertion, deletion, mutation, transposition and undo, built from my own linked list and stack classes.</p>
+        <div class="hero-in hero-in--fade" style="--i:3">
+          <h2 class="sr-only">Technologies used</h2>
+          <ul class="tag-list"><li class="tag">Python</li><li class="tag">Object-Oriented Programming</li><li class="tag">Linked List</li><li class="tag">Stack</li><li class="tag">Big-O Analysis</li></ul>
+          <dl class="cs-meta"><div><dt>PROJECT TYPE</dt><dd>Individual academic project</dd></div><div><dt>INSTITUTION</dt><dd>Singapore Polytechnic</dd></div><div><dt>MODULE</dt><dd>Data Structures &amp; Algorithms</dd></div><div><dt>FOCUS</dt><dd>Data structures, OOP &amp; complexity</dd></div></dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <figure class="cs-cover hero-in" style="--i:4">
+        <!-- Cover image. Illustrative .svg covers can be replaced with a real project image. -->
+        <div class="cs-cover__frame"><img src="../assets/images/thumbs/dna-mutation-simulator.svg" width="800" height="450" alt="Diagram of a codon linked list before and after a transpose operation, with three codons moved"></div>
+        <figcaption>Illustrative example of the transpose operation on a short sequence.</figcaption>
+      </figure>
+
+      <div class="cs-layout">
+        <nav class="cs-toc" aria-label="On this page">
+          <p class="cs-toc__title">ON THIS PAGE</p>
+          <ol><li><a href="#overview">Overview</a></li><li><a href="#design">Design</a></li><li><a href="#structures">Choosing the Data Structures</a></li><li><a href="#operations">The Operations</a></li><li><a href="#transpose">The Hardest Part: transpose_after</a></li><li><a href="#undo">The Undo System</a></li><li><a href="#learnings">Key Learnings</a></li></ol>
+        </nav>
+        <article class="cs-article">
+          <section class="cs-section" id="overview" aria-labelledby="overview-h">
+            <p class="cs-section__num">01</p>
+            <h2 id="overview-h">Overview</h2>
+            <p>DNA is read in three-letter units called codons. This simulator loads a sequence of codons from a file and lets you edit it the way mutations do: insert, delete, replace or move codons, then undo the change.</p>
+<p>The point of the project was the data structures underneath: choosing them, building them from scratch, and explaining how fast each operation is.</p><div class="stat-row"><div class="stat"><strong>3</strong><span>classes built from scratch</span></div><div class="stat"><strong>5</strong><span>mutation operations, plus undo</span></div><div class="stat"><strong>23</strong><span>codons in the lookup table</span></div></div>
+          </section>
+          <section class="cs-section" id="design" aria-labelledby="design-h">
+            <p class="cs-section__num">02</p>
+            <h2 id="design-h">Design</h2>
+            <p>The program is built from three classes:</p><div class="cs-table-wrap" tabindex="0" role="region" aria-label="The three classes"><table class="cs-table"><caption class="sr-only">The three classes</caption><thead><tr><th scope="col">Class</th><th scope="col">Role</th></tr></thead><tbody><tr><td>Codon</td><td>A node in the chain: its three-letter code, its name, whether it is a stop codon, and a pointer to the next codon</td></tr><tr><td>Stack</td><td>The undo history, last in first out</td></tr><tr><td>DNASequence</td><td>The linked list itself, with all the mutation operations</td></tr></tbody></table></div><p>All internal state is private, and the public methods form a small, clear interface. Both <code>Codon</code> and <code>DNASequence</code> override <code>__str__</code>, so printing a sequence shows <code>[ATG: Methionine] -&gt; [TGG: Tryptophan]</code> instead of a memory address.</p>
+          </section>
+          <section class="cs-section" id="structures" aria-labelledby="structures-h">
+            <p class="cs-section__num">03</p>
+            <h2 id="structures-h">Choosing the Data Structures</h2>
+            <div class="cs-table-wrap" tabindex="0" role="region" aria-label="Data structures and why they were chosen"><table class="cs-table"><caption class="sr-only">Data structures and why they were chosen</caption><thead><tr><th scope="col">Structure</th><th scope="col">Used for</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Singly linked list</td><td>The DNA sequence</td><td>Every operation receives a codon reference, so inserting or deleting after it only needs pointer changes, with no shifting of elements</td></tr><tr><td>Stack</td><td>Undo history</td><td>The most recent change should be undone first, which is exactly last in, first out</td></tr><tr><td>Dictionary</td><td>Codon lookup table</td><td>Finding a codon&rsquo;s name by its code takes constant time on average, and it happens every time a codon is created</td></tr></tbody></table></div>
+          </section>
+          <section class="cs-section" id="operations" aria-labelledby="operations-h">
+            <p class="cs-section__num">04</p>
+            <h2 id="operations-h">The Operations</h2>
+            <div class="cs-table-wrap" tabindex="0" role="region" aria-label="Operations and their time complexity"><table class="cs-table"><caption class="sr-only">Operations and their time complexity</caption><thead><tr><th scope="col">Operation</th><th scope="col">What it does</th><th scope="col">Big-O</th></tr></thead><tbody><tr><td>search_first(code)</td><td>Finds the first codon with a given code</td><td>O(n)</td></tr><tr><td>insert_after(codon, code)</td><td>Adds a new codon after the given one</td><td>O(n)</td></tr><tr><td>delete_after(codon)</td><td>Removes the codon after the given one</td><td>O(n)</td></tr><tr><td>mutate_after(codon, code)</td><td>Replaces the codon after the given one</td><td>O(n)</td></tr><tr><td>transpose_after(codon, length)</td><td>Moves the codon after a block in front of that block</td><td>O(n)</td></tr><tr><td>undo()</td><td>Restores the state before the last change</td><td>O(n&sup2;)</td></tr></tbody></table></div><p>The pointer changes themselves take constant time. Each operation is O(n) overall because it first checks that the codon passed in really belongs to this sequence, which means walking the chain. That check prevents bugs from stale references, for example a codon from before an undo.</p>
+          </section>
+          <section class="cs-section" id="transpose" aria-labelledby="transpose-h">
+            <p class="cs-section__num">05</p>
+            <h2 id="transpose-h">The Hardest Part: transpose_after</h2>
+            <p>Transposing moves a block of codons. With a block length of 2, the codon after the block moves to the front of it:</p>
+<div class="ll" aria-label="Before and after a transpose of length 2"><p><span class="ll__tag">Before</span><code>anchor</code> &rarr; <code>A</code> &rarr; <code>B</code> &rarr; <code class="hl">C</code> &rarr; &hellip;</p><p><span class="ll__tag">After</span><code>anchor</code> &rarr; <code class="hl">C</code> &rarr; <code>A</code> &rarr; <code>B</code> &rarr; &hellip;</p></div>
+<p>It means tracking four positions at once, and making three pointer changes in exactly the right order. In the wrong order, codons are lost from the chain or the list loops forever.</p><figure class="cs-figure"><pre class="cs-code" tabindex="0"><code>nodeAfterTransposed = nodeAfterSegment.nextNode   # what comes after C
+
+codon.nextNode = nodeAfterSegment          # anchor -&gt; C
+nodeAfterSegment.nextNode = segmentStart   # C -&gt; A
+segmentEnd.nextNode = nodeAfterTransposed  # B -&gt; whatever was after C</code></pre><figcaption>The three pointer changes at the heart of transpose_after.</figcaption></figure>
+          </section>
+          <section class="cs-section" id="undo" aria-labelledby="undo-h">
+            <p class="cs-section__num">06</p>
+            <h2 id="undo-h">The Undo System</h2>
+            <p>Before every change, the current sequence is saved onto the stack. Undo pops the latest snapshot and rebuilds the chain from it.</p>
+<p>My first version saved the codon objects themselves, and it did not work: Python passes objects by reference, so later changes also altered the &ldquo;saved&rdquo; history. The fix was to save only the codes, as plain strings, which do not change when the chain does.</p><figure class="cs-figure"><pre class="cs-code" tabindex="0"><code>def __save_state(self):
+    codes = []
+    currentNode = self.__headNode
+    while currentNode is not None:
+        codes.append(currentNode.code)
+        currentNode = currentNode.nextNode
+    self.__history.push(codes)</code></pre><figcaption>Saving a snapshot as plain strings before each mutation.</figcaption></figure><p>Rebuilding appends each codon by walking to the end of the chain, so undo is O(n&sup2;). Keeping a pointer to the last node would bring it down to O(n), which is the next improvement I would make.</p>
+          </section>
+          <section class="cs-section" id="learnings" aria-labelledby="learnings-h">
+            <p class="cs-section__num">07</p>
+            <h2 id="learnings-h">Key Learnings</h2>
+            <ul class="bullet-list"><li><strong>A linked list does nothing for you.</strong> Every change is a pointer update you have to get right, in the right order.</li><li><strong>References are easy to get wrong.</strong> The undo bug taught me the difference between copying a value and copying a reference.</li><li><strong>Pick the structure for the job.</strong> The stack made undo simple, the dictionary made lookups fast, and the linked list made edits cheap.</li></ul>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <aside class="cs-next" aria-label="More projects">
+      <div class="container cs-next__inner">
+        <div>
+          <p class="cs-next__label">NEXT CASE STUDY</p>
+          <a class="cs-next__title" href="fraud-detection-mlops.html">Fraud Detection MLOps System: From Raw Orders to Registered Models<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <a class="btn btn--outline" href="../index.html#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to Portfolio</a>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <a class="logo" href="../index.html" aria-label="Noella Bunag — home">NOELLA<span>.</span></a>
+          <p class="footer__tagline">Learning, building, and growing through data.</p>
+        </div>
+        <ul class="footer__links">
+          <li><a href="https://www.linkedin.com/in/noellabunag" target="_blank" rel="noopener">LinkedIn<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/noellabunag" target="_blank" rel="noopener">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
+          <li><a href="mailto:noellabunag.25@ichat.sp.edu.sg">Email</a></li>
+          <li><a href="#top" data-to-top>Back to top<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; <span data-year>2026</span> Noella Bunag. All rights reserved.</p>
+        <p>Singapore</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+  <div class="draft-banner" role="status">Draft mode — purple boxes are notes only you can see</div>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
