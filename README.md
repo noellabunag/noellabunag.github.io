@@ -27,7 +27,8 @@ noellabunag-portfolio/
 │   ├── haikyuu-fitness.html
 │   ├── fraud-detection-mlops.html
 │   ├── generative-models.html
-│   └── dna-mutation-simulator.html
+│   ├── dna-mutation-simulator.html
+│   └── sorting-algorithms.html
 └── assets/
     ├── icons/                  Favicon (browser tab icon)
     ├── images/
@@ -89,17 +90,9 @@ Read every page once and confirm each number and claim matches your reports. In 
 
 ## 4. Resume
 
-1. Export your resume as a PDF.
-2. **Remove your phone number** from this public version (and never include a home address, NRIC or student ID).
-3. Name the file exactly `Noella-Bunag-Resume.pdf`.
-4. Put it in `assets/resume/`.
+Your resume is `assets/resume/Noella-Bunag-Resume.pdf`. The "View Resume" buttons open it, and "Download Resume" downloads it.
 
-That's all. The site checks whether the file exists:
-
-- **File missing** → buttons read "Request Resume" and open an email to you. No broken links.
-- **File present** → buttons become "View Resume" (navigation) and "Download Resume" (hero).
-
-To update your resume later, replace the PDF with a new one using the same file name. To use a different file name, change `resumeFile` at the top of `js/main.js`.
+To update it, export the new version as a PDF, name it exactly `Noella-Bunag-Resume.pdf`, and replace the old file. **Remove your phone number** first: the site is public.
 
 ---
 
@@ -255,10 +248,10 @@ Go through this list after every significant update:
 
 - [ ] Homepage loads at `https://noellabunag.github.io`
 - [ ] Every navigation link scrolls to the right section
-- [ ] All eleven "View Case Study" links open, and "Back to Projects" returns you
+- [ ] All twelve "View Case Study" links open, and "Back to Projects" returns you
 - [ ] Each filter button shows the right projects
 - [ ] GitHub, LinkedIn and email links go to the correct places
-- [ ] Resume button opens your PDF (after you've added it)
+- [ ] Resume buttons open and download your PDF
 - [ ] The site looks right on your phone, and the menu opens and closes
 - [ ] Add `?draft` to each case study address and confirm you're happy with what is still outstanding
 - [ ] Paste the link into LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/) to check the preview card

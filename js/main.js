@@ -1,26 +1,20 @@
 /* ==========================================================================
    NOELLA BUNAG — PORTFOLIO · main.js
    Shared behaviour for every page:
-   1. Site settings (resume file path)   <- the only thing you normally edit
+   1. (Resume note)
    2. Sticky navigation state
    3. Mobile menu (focus trap, Esc to close, scroll lock)
    4. Active-section highlighting
    5. Scroll reveal (IntersectionObserver)
    6. Back-to-top button
-   7. Resume link (only shown as a download once the PDF really exists)
    8. Footer year, draft mode, pointer highlight on project cards
    ========================================================================== */
 (function () {
   'use strict';
 
-  /* 1. SITE SETTINGS -------------------------------------------------------
-     To publish your resume: save it as a PDF with exactly this name inside
-     assets/resume/ . The site checks whether the file exists; until it does,
-     the resume buttons stay as "Request Resume" email links, so there is
-     never a broken download link. */
-  var SITE = {
-    resumeFile: 'assets/resume/Noella-Bunag-Resume.pdf'
-  };
+  /* 1. RESUME -----------------------------------------------------------
+     The resume buttons link straight to assets/resume/Noella-Bunag-Resume.pdf.
+     To update your resume, replace that PDF with a new one of the same name. */
 
   var root = document.documentElement;
   var basePath = root.getAttribute('data-root') || '';   // '' on the homepage, '../' on case studies
@@ -150,29 +144,6 @@
       var skip = $('.skip-link'); if (skip) skip.focus({ preventScroll: true });
     });
   });
-
-  /* 7. RESUME LINK ----------------------------------------------------------
-     Default HTML = "Request Resume" (mailto). If the PDF exists, upgrade the
-     buttons to real View / Download links. */
-  var resumeLinks = $$('[data-resume]');
-  if (resumeLinks.length && window.fetch && location.protocol !== 'file:') {
-    var url = basePath + SITE.resumeFile;
-    fetch(url, { method: 'HEAD' }).then(function (res) {
-      if (!res.ok) return;
-      resumeLinks.forEach(function (link) {
-        var mode = link.getAttribute('data-resume');          // "view" or "download"
-        var label = $('[data-resume-label]', link);
-        link.href = url;
-        if (mode === 'download') {
-          link.setAttribute('download', '');
-          if (label) label.textContent = 'Download Resume';
-        } else {
-          link.target = '_blank'; link.rel = 'noopener';
-          if (label) label.textContent = 'View Resume';
-        }
-      });
-    }).catch(function () { /* keep the email fallback */ });
-  }
 
   /* 8. SMALL THINGS --------------------------------------------------------- */
   // Footer year
